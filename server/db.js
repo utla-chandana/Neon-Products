@@ -58,4 +58,20 @@ try { db.exec("ALTER TABLE products ADD COLUMN listed_on TEXT"); } catch {}
 ].forEach(p => addProduct.run(...p));
 
 db.exec("UPDATE products SET listed_on = date('now') WHERE listed_on IS NULL");
+
+for (const col of ["direction TEXT DEFAULT 'Export'", "packaging TEXT", "destination TEXT"]) {
+  try { db.exec(`ALTER TABLE products ADD COLUMN ${col}`); } catch {}
+}
+
+[
+  ["Digital Multimeter", categories[1], "China", "50 units", "Handheld electrical tester."],
+  ["Truck Brake Pads", categories[5], "Germany", "100 sets", "Brake pads for commercial vehicles."],
+  ["Hospital Bed", categories[4], "India", "10 units", "Manually adjustable bed."],
+  ["Kitchen Storage Set", categories[12], "Vietnam", "200 sets", "Home storage containers."],
+].forEach(p => addProduct.run(...p));
+
+db.exec(`UPDATE products SET direction = 'Import', destination = 'India' WHERE origin != 'India';
+  UPDATE products SET destination = 'On request' WHERE destination IS NULL;
+  UPDATE products SET packaging = 'Confirmed in quotation' WHERE packaging IS NULL;
+  UPDATE products SET listed_on = date('now') WHERE listed_on IS NULL`);
 export default db;
