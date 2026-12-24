@@ -67,3 +67,34 @@ th { background:#fff6ec; }
 .footer h3 { color:#ffb15c; }
 .faq { border-bottom:1px solid #ececf3; padding:14px 0; }
 .faq summary { cursor:pointer; font-weight:600; }
+/* Lower sections design */
+.wrap section, section.wrap { position:relative; padding-top:48px; padding-bottom:48px; margin-bottom:0; }
+
+/* full-width alternate backgrounds */
+main.wrap section:nth-of-type(even), #verified-manufacturers, #help-center {
+  background:#f7f7fc; box-shadow:0 0 0 100vmax #f7f7fc; clip-path:inset(0 -100vmax);
+}
+
+.wrap h2 { font-size:clamp(24px,3vw,34px); letter-spacing:-.5px; }
+
+.wrap .card { border:0; border-radius:20px; padding:26px; background:#fff;
+  box-shadow:0 4px 20px rgba(20,16,74,.07); transition:transform .25s, box-shadow .25s; }
+.wrap .card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(255,122,0,.18); }
+.wrap .card::before { content:""; width:44px; height:5px; border-radius:5px; margin-bottom:16px;
+  background:linear-gradient(90deg,var(--orange),var(--deep)); }
+.card ul { padding-left:18px; font-size:14px; color:#55546e; }
+
+.wrap button, .wrap .outline { transition:background .2s, color .2s, transform .2s; }
+.card .outline:hover, .chips button:hover { background:var(--orange); color:#fff; }
+.wrap .go:hover { transform:scale(1.03); }
+
+.faq { background:#fff; border:0; border-radius:12px; padding:18px 22px; margin-bottom:12px;
+  box-shadow:0 2px 12px rgba(20,16,74,.06); }
+
+/* scroll animation */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap h2, .wrap .grid > * { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 60%; }
+  }
+}
+@keyframes rise { from { opacity:0; translate:0 30px; } to { opacity:1; translate:0 0; } }

@@ -41,6 +41,7 @@ export default function Products() {
 
   const toggle = (id) => setWishlist(w => w.includes(id) ? w.filter(x => x !== id) : [...w, id]);
   const view = (id) => setViewed(v => [id, ...v.filter(x => x !== id)].slice(0, 4));
+  const record = (id) => { view(id); fetch(`/api/products/${id}/view`, { method: "POST" }); };
   const shown = selected ? products.filter(p => p.category === selected) : products;
   const pick = (ids) => ids.map(id => products.find(p => p.id === id)).filter(Boolean);
   const cards = (list) => (

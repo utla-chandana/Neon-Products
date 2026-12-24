@@ -34,4 +34,20 @@ app.post("/api/enquiries", (req, res) => {
 app.get("/api/suppliers", (req, res) =>
   res.json(db.prepare("SELECT * FROM suppliers WHERE verified = 1").all()));
 
+app.post("/api/products/:id/view", (req, res) => {
+  db.prepare("INSERT INTO views (product_id) SELECT id FROM products WHERE id = ?").run(Number(req.params.id));
+  res.sendStatus(204);
+});
+
+app.get("/api/discover", (req, res) => {
+  const q = base.replace("p.featured,", "p.featured, p.listed_on,");
+  const top = (since) => db.prepare(`${q} AND p.id IN (SELECT product_id FROM views WHERE at >= ${since})
+    ORDER BY (SELECT COUNT(*) FROM views v WHERE v.product_id = p.id AND v.at >= ${since}) DESC LIMIT 4`).all();
+  res.json({
+    popular: top("'2000-01-01'"),
+    trending: top("datetime('now','-7 days')"),
+    fresh: db.prepare(`${q} ORDER BY p.id DESC LIMIT 4`).all(),
+    all: db.prepare(q).all(),
+  });
+});
 app.listen(5000, () => console.log("Backend: http://localhost:5000"));

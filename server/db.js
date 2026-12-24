@@ -49,4 +49,13 @@ const addSupplier = db.prepare(
 addSupplier.run("Demo Agro Supplier", "India", "Rice and spices sourcing");
 addSupplier.run("Demo Engineering Supplier", "India", "Pumps and industrial tools");
 
+db.exec(`CREATE TABLE IF NOT EXISTS views (product_id INTEGER, at TEXT DEFAULT CURRENT_TIMESTAMP)`);
+try { db.exec("ALTER TABLE products ADD COLUMN listed_on TEXT"); } catch {}
+
+[
+  ["Sona Masoori Rice", categories[2], "India", "1 ton", "Medium grain rice."],
+  ["Submersible Pump", categories[0], "India", "5 units", "Pump for borewells."],
+].forEach(p => addProduct.run(...p));
+
+db.exec("UPDATE products SET listed_on = date('now') WHERE listed_on IS NULL");
 export default db;
