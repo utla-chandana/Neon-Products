@@ -1,6 +1,9 @@
 import Navbar from "./Navbar.jsx";
 import Hero from "./Hero.jsx";
 import Details from "./Details.jsx";
+import Tools from "./Tools.jsx";
+import Match from "./Match.jsx";
+import ImageSearch from "./ImageSearch.jsx";
 import Products from "./Products.jsx";
 import Discover from "./Discover.jsx";
 import Suppliers from "./Suppliers.jsx";
@@ -17,6 +20,9 @@ export default function App() {
       <Navbar />
       <Hero />
       <Details />
+      <Tools />
+      <Match />
+      <ImageSearch />
       <Products />
       <Discover />
       <Suppliers />

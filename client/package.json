@@ -1,1 +1,1 @@
-{"name":"neon-client","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"dotted-map":"^2.2.3","react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"@vitejs/plugin-react":"4.3.4","vite":"5.4.11"}}
+{"name":"neon-client","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@tensorflow-models/mobilenet":"^2.1.1","@tensorflow/tfjs":"^4.22.0","dotted-map":"^2.2.3","react":"18.3.1","react-dom":"18.3.1"},"devDependencies":{"@vitejs/plugin-react":"4.3.4","vite":"5.4.11"}}

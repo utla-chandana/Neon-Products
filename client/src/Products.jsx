@@ -46,7 +46,7 @@ export default function Products() {
   const pick = (ids) => ids.map(id => products.find(p => p.id === id)).filter(Boolean);
   const cards = (list) => (
     <div className="grid">
-      {list.map(p => <ProductCard key={p.id} p={p} saved={wishlist.includes(p.id)} onSave={toggle} onView={view} />)}
+      {list.map(p => <ProductCard key={p.id} p={p} saved={wishlist.includes(p.id)} onSave={toggle} onView={record} />)}
     </div>
   );
 
